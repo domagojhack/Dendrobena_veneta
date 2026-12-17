@@ -1,0 +1,13 @@
+species,amp_label,value,unit,temp_C,food_substrate,n,bibkey,doi_or_url,location_in_source,verification,used_in_entry,notes
+Octodrilus complanatus,Ww0,92 +- 4,mg,20,field soil + cow manure ad libitum,30,MonrAira2007,10.1016/j.crvi.2007.03.016,Results,verified (open-access full text),yes,
+Octodrilus complanatus,cocoon size,6.9 x 4.8,mm,20,field soil + cow manure ad libitum,30,MonrAira2007,10.1016/j.crvi.2007.03.016,Results,verified,no,
+Octodrilus complanatus,ab,66 +- 2 (50-70),d,20,field soil + cow manure ad libitum,30,MonrAira2007,10.1016/j.crvi.2007.03.016,Results,verified,yes,
+Octodrilus complanatus,hatching success,55,%,20,field soil + cow manure ad libitum,,MonrAira2007,10.1016/j.crvi.2007.03.016,Results,verified,no,
+Octodrilus complanatus,hatchlings/cocoon,1,#,20,field soil + cow manure ad libitum,,MonrAira2007,10.1016/j.crvi.2007.03.016,Results,verified,yes,
+Octodrilus complanatus,Wwb,82 +- 3 (60-100),mg,20,field soil + cow manure ad libitum,30,MonrAira2007,10.1016/j.crvi.2007.03.016,Results,verified,yes,
+Octodrilus complanatus,tp,150,d,20,field soil + cow manure ad libitum,30,MonrAira2007,10.1016/j.crvi.2007.03.016,Results,verified,yes,
+Octodrilus complanatus,Wwp,6.1 +- 0.2,g,20,field soil + cow manure ad libitum,30,MonrAira2007,10.1016/j.crvi.2007.03.016,Results,verified,yes,
+Octodrilus complanatus,Wwi,8.2 +- 0.2 from 210 d,g,20,field soil + cow manure ad libitum,30,MonrAira2007,10.1016/j.crvi.2007.03.016,Results,verified,yes,
+Octodrilus complanatus,growth rate,"43.9 +- 1.8 before, 27.6 +- 2.8 after maturity",mg/d,20,field soil + cow manure ad libitum,30,MonrAira2007,10.1016/j.crvi.2007.03.016,Results,verified,no,
+Octodrilus complanatus,Ri,0.82 +- 0.14 per week (abstract: 52 per yr),cocoons/worm,20,field soil + cow manure ad libitum,,MonrAira2007,10.1016/j.crvi.2007.03.016,Results; abstract,verified; internally inconsistent,yes (0.82/wk),
+Octodrilus complanatus,tW,16 points 0-225 d,g,20,field soil + cow manure ad libitum,30,MonrAira2007,10.1016/j.crvi.2007.03.016,Fig. 1,"digitised (4x screenshot, pixel-mapped; checks: 0.99 vs 1.03 g at 75 d, 6.12 vs 6.1 at 150 d, 8.14 vs 8.2 at 210 d)",yes,0 d point replaced by text Wwb

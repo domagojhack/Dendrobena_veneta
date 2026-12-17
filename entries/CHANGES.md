@@ -50,6 +50,32 @@ Each `mydata` file lists its own TODOs at the top.
 | *Perionyx excavatus* | Megascolecidae (new for AmP) | ab, tp, Ww0, Wwi, Ri at 25 °C | growth tables (Hallatt et al. 1990 Tables 5–6); Wwb |
 | *Hormogaster elisae* | Hormogastridae (new for AmP) | ab at 15 and 18 °C, tp, am, Ww0, Wwb, Wwp, Wwi, Ri | no growth curve published; culture temperature to confirm |
 
+## Update 17 Dec 2026 (second round): data studies and upgraded entries
+
+Data studies: `docs/data_study/` (one file per species and a README with a comparison table,
+sufficiency ranking and reference list). Extracted records: `data/new_species/<Species>_extracted.csv`;
+digitised curves in `data/new_species/digitised/`. Start values for the new species are now taken
+from the closest AmP relative (`tools/make_pars_init.py`). `tools/smoke_test.m` evaluates every entry
+once at its start values (no estimation).
+
+| Species | New data | COMPLETE | Start values from | Smoke test (start values) |
+|---|---|---|---|---|
+| *D. veneta* | 8 cumulative-cocoon curves (Fayolle 1997 Figs 3–4, 10–25 °C, 2 foods); 4 curves per clitellate worm (Jager et al. 2006 Fig. 2, 15/25 °C, 5 and 10 worms per container; 10-worm sets weight 0); `TN_ps` set to weight 0 (same data); Jager's T_A as discussion | 3 → 3.3 | old fit (unchanged) | info 1, MRE 0.55 |
+| *E. eugeniae* | values re-checked in ViljRein1989 (cocoon rate 1.3 confirmed); Ww50 derived from the reported growth rate; moisture and temperature facts | 1.5 → 2.0 | *E. fetida* | info 1, MRE 0.74 |
+| *A. trapezoides* | tW from the four phase means in the text; Ri from isolated lab worms (4.16/15 d); kap_R 0.95 | 1.5 → 2.3 | *A. caliginosa* | info 1, MRE 0.74 |
+| *O. complanatus* | tW (16 points) digitised from Monroy et al. 2007 Fig. 1 | 1.5 → 2.3 | *A. longa* | info 1, MRE 0.33 |
+| *P. excavatus* | tW for batches and single worms, cumulative cocoons (Hallatt et al. 1990 Tables 2, 3, 5, 6); f_s for single worms | 1.5 → 2.5 | *E. andrei* | info 1, MRE 0.85 |
+| *H. elisae* | Ri 2.10/yr at 15 °C (exp. 2), 18 °C assumed for rearing data, T_A free | 1.5 → 2.0 | *A. longa* | info 1, MRE 0.99 |
+| *P. corethrurus* | **new minimal draft**: ab, tp, Wwb, Wwi (Buch et al. 2011, abstract), Ri (Barois et al. 1999, review table); kap_R 0.95 | 1.5 | *A. caliginosa* | info 1, MRE 0.67 |
+
+Fixed in the drafts: order set to Haplotaxida for all (as in AmP); *A. trapezoides* gender code `D`
+→ `Hh`; *H. elisae* and *A. trapezoides* temperatures and rates corrected against the full texts.
+
+Still to do (details in each data study): digitise ViljRein1989 Figs 1–3 (*E. eugeniae*) and
+FernNovo2010 Fig. 1 (*A. trapezoides*), both open-access but not reachable from this workspace;
+maturation-fraction charts for *D. veneta*; temperature papers for *E. eugeniae* and *P. excavatus*;
+database ids and ecoCodes for all.
+
 ## Existing AmP entries
 
 Not edited yet: their source files could not be downloaded from this workspace. Planned revisions
