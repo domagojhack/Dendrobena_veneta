@@ -106,6 +106,29 @@ function [prdData, info] = predict_Dendrobaena_veneta(par, data, auxData)
   prdData.TR_ps = R_ps;
   prdData.TR_hm = R_hm;
 
+  % time - cumulative embryos per worm (FayoMich1997 Figs 3-4; JageRein2006 Fig. 2)
+  prdData.tN_ps25 = N_cum(tN_ps25(:,1), f_ps, TC(temp.tN_ps25), pg, pars_R);
+  prdData.tN_ps20 = N_cum(tN_ps20(:,1), f_ps, TC(temp.tN_ps20), pg, pars_R);
+  prdData.tN_ps15 = N_cum(tN_ps15(:,1), f_ps, TC(temp.tN_ps15), pg, pars_R);
+  prdData.tN_ps10 = N_cum(tN_ps10(:,1), f_ps, TC(temp.tN_ps10), pg, pars_R);
+  prdData.tN_hm25 = N_cum(tN_hm25(:,1), f_hm, TC(temp.tN_hm25), pg, pars_R);
+  prdData.tN_hm20 = N_cum(tN_hm20(:,1), f_hm, TC(temp.tN_hm20), pg, pars_R);
+  prdData.tN_hm15 = N_cum(tN_hm15(:,1), f_hm, TC(temp.tN_hm15), pg, pars_R);
+  prdData.tN_hm10 = N_cum(tN_hm10(:,1), f_hm, TC(temp.tN_hm10), pg, pars_R);
+  prdData.tN_J5_25  = N_cum(tN_J5_25(:,1),  f_cm, TC(temp.tN_J5_25),  pg, pars_R);
+  prdData.tN_J5_15  = N_cum(tN_J5_15(:,1),  f_cm, TC(temp.tN_J5_15),  pg, pars_R);
+  prdData.tN_J10_25 = N_cum(tN_J10_25(:,1), f_cm, TC(temp.tN_J10_25), pg, pars_R);
+  prdData.tN_J10_15 = N_cum(tN_J10_15(:,1), f_cm, TC(temp.tN_J10_15), pg, pars_R);
+
+end
+
+%% subfunction: cumulative embryo production from birth, growth along von Bertalanffy
+function N = N_cum(t_data, f, TC_t, pg, pars_R)
+  ome = pg(8);
+  t = linspace(0, max(t_data), 500)';
+  L = (Ww_vB(t, f, TC_t, pg)/ (1 + f * ome)).^(1/3);
+  R = TC_t * reprod_rate(L, f, pars_R);
+  N = interp1(t, cumtrapz(t, R), t_data);
 end
 
 %% subfunction: von Bertalanffy growth in wet weight from birth (or from L_0)

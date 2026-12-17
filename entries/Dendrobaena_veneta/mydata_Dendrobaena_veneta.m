@@ -2,6 +2,12 @@ function [data, auxData, metaData, txtData, weights] = mydata_Dendrobaena_veneta
 % AmP entry for Dendrobaena veneta (Rosa, 1886), the European nightcrawler.
 % Rebuilt Dec 2026 from deb_matlab/mydata_Dendrobena_veneta.m (kept unchanged for reference).
 % Changes against the old file are listed in entries/CHANGES.md.
+% Data study: docs/data_study/Dendrobaena_veneta.md; extracted records: data/new_species/Dendrobaena_veneta_extracted.csv
+%
+% TODO before submission:
+%  * maturation fraction vs age (ViljRein1991 Fig. 2, ViljRein1992 Fig. 2: hatched area charts) not digitised
+%  * life span is still a guess; respiration (JO vs weight and T) not found for this species
+%  * check database ids (CoL, ITIS, EoL, WoRMS, GBIF)
 %
 % Conventions used in this entry
 %  * birth = hatching from the cocoon; one cocoon can hold more than one embryo
@@ -31,9 +37,9 @@ metaData.ecoCode.reprod  = {'O'};
 
 metaData.T_typical  = C2K(18); % K, body temp
 metaData.data_0     = {'ab_T'; 'tp_T'; 'am'; 'Li'; 'Ww0'; 'Wwb'; 'Wwp'; 'Wwi'; 'Ri_T'};
-metaData.data_1     = {'t-Ww_T_f'; 'T-ab'; 'T-tp_f'; 'T-N_f'; 'T-JR_f'};
+metaData.data_1     = {'t-Ww_T_f'; 't-N_T_f'; 'T-ab'; 'T-tp_f'; 'T-N_f'; 'T-JR_f'};
 
-metaData.COMPLETE = 3; % using criteria of LikaKear2011
+metaData.COMPLETE = 3.3; % using criteria of LikaKear2011 (Dec 2026: t-N curves at 4 temperatures and 2 foods added)
 
 metaData.author   = {'Domagoj K. Hackenberger', 'Suncana Gecek'};
 metaData.date_subm = [2026 12 17];
@@ -75,7 +81,7 @@ data.Ww0 = 0.0284;   units.Ww0 = 'g';      label.Ww0 = 'initial wet weight (coco
   comment.Ww0 = 'mean cocoon mass 27.2-29.6 mg (Table 3); 1.02 hatchlings per cocoon, so roughly one egg per cocoon; PodoKost2020 give 32 mg';
 data.Wwb_25 = 0.0239; units.Wwb_25 = 'g';  label.Wwb_25 = 'wet weight at birth'; bibkey.Wwb_25 = 'ViljRein1991';
   temp.Wwb_25 = C2K(25);  units.temp.Wwb_25 = 'K'; label.temp.Wwb_25 = 'temperature';
-  comment.Wwb_25 = 'mean of 55 hatchlings, blotted, gut not voided';
+  comment.Wwb_25 = 'mean of 55 hatchlings, blotted, gut not voided; JageRein2006 give 23 mg (SD 5.2) for the day-old hatchlings of the same experiments';
 data.Wwb_20 = 0.010; units.Wwb_20 = 'g';   label.Wwb_20 = 'wet weight at birth'; bibkey.Wwb_20 = 'KovaStje2023';
   temp.Wwb_20 = C2K(20);  units.temp.Wwb_20 = 'K'; label.temp.Wwb_20 = 'temperature';
   comment.Wwb_20 = 'read from Fig. 2 (control); not given in the text, hence low weight';
@@ -204,6 +210,58 @@ data.TR_hm(:,1) = C2K(data.TR_hm(:,1)); data.TR_hm(:,2) = 1.02 * data.TR_hm(:,2)
 units.TR_hm = {'K', '#/d'}; label.TR_hm = {'temperature', 'reproduction rate at 126-145 d'};
 bibkey.TR_hm = 'FayoMich1997'; comment.TR_hm = 'horse manure + peat; checked against Table 2 (25 C is 0.51, old entry had 0.57)';
 
+% -- time - cumulative embryos per worm, Fayolle et al. 1997 (added Dec 2026) --
+% Digitised from Figs 3 (paper sludge) and 4 (horse manure + peat) of the PDF in papers/ (rendered
+% at 400 dpi; axis ticks pixel-mapped; error-bar caps used to locate means). Check values in the text:
+% 189 d paper sludge 85/82/58/9 (text 85/82/58/9 cocoons/worm), horse manure 10 C 4.6 (text 4).
+% Where two curves overlap (paper sludge 20 and 25 C at 104-166 d) the lines were traced on both
+% sides of the time point and extrapolated; at 126 and 166 d the two were indistinguishable (same value).
+% Cocoons x 1.02 hatchlings per hatched cocoon (Table 3) = embryos. Time is age since hatching.
+data.tN_ps25 = [42 0; 62 5.5; 83 20.2; 104 34.2; 126 45.4; 145 59.4; 166 71.8; 189 85.9];
+data.tN_ps20 = [42 0; 62 0.7; 83 15.0; 104 31.9; 126 45.4; 145 57.4; 166 71.8; 189 82.4];
+data.tN_ps15 = [42 0; 62 0.7; 83  6.4; 104 18.0; 126 27.4; 145 38.4; 166 48.1; 189 58.4];
+data.tN_ps10 = [42 0; 62 0;   83  0;   104  0;   126  0.6; 145  2.8; 166  6.3; 189  9.5];
+data.tN_hm25 = [83 3.3; 104 11.0; 126 18.7; 145 29.4; 166 36.8; 189 46.1];
+data.tN_hm20 = [83 0;   104  4.0; 126 10.5; 145 17.7; 166 23.5; 189 31.8];
+data.tN_hm15 = [83 0;   104  4.0; 126 10.5; 145 17.7; 166 23.5; 189 31.8];
+data.tN_hm10 = [83 0;   104  0;   126  0;   145  0;   166  2.4; 189  4.6];
+nmsN = {'ps25','ps20','ps15','ps10','hm25','hm20','hm15','hm10'}; TTN = [25 20 15 10 25 20 15 10];
+for i = 1:length(nmsN)
+  nm = ['tN_', nmsN{i}];
+  data.(nm)(:,2) = 1.02 * data.(nm)(:,2); % cocoons to embryos
+  units.(nm) = {'d', '#'}; label.(nm) = {'time since birth', 'cumulative embryos per worm'};
+  temp.(nm) = C2K(TTN(i)); units.temp.(nm) = 'K'; label.temp.(nm) = 'temperature';
+  bibkey.(nm) = 'FayoMich1997';
+  if i <= 4
+    comment.(nm) = sprintf('paper sludge, %d C; digitised from Fig. 3; cocoons x 1.02', TTN(i));
+  else
+    comment.(nm) = sprintf('horse manure + peat, %d C; digitised from Fig. 4; cocoons x 1.02', TTN(i));
+  end
+end
+comment.tN_hm20 = 'horse manure + peat, 20 C; Fig. 4: the 15 and 20 C curves overlap within about 2 cocoons and their symbols could not be told apart, so both are given the mean of the two traced lines';
+comment.tN_hm15 = comment.tN_hm20;
+
+% -- time - cumulative embryos per clitellate worm, cattle manure (JageRein2006, Fig. 2) --
+% Same experiment as ViljRein1992 (5 or 10 worms per container, 50 g manure per worm). Jager et al.
+% re-expressed reproduction as cocoons per clitellate worm; read from the vector graphics of the
+% PDF (exact symbol positions, every 5 d). Cocoons x 1.1 (25 C) or 1.2 (15 C) hatchlings per cocoon.
+% The 10-worm sets start reproducing at a larger size and lower rate (density effect); they are
+% kept for comparison only (weight 0), because the std model has no parameter for this effect.
+data.tN_J5_25 = [40 0.0; 45 0.0; 50 0.0; 55 0.0; 60 0.0; 65 0.0; 70 1.1; 75 2.8; 80 3.5; 85 5.1; 90 6.5; 95 7.9; 100 9.1; 105 11.4; 110 14.1; 115 16.5; 120 19.0; 125 21.4; 130 23.7; 135 25.8; 140 28.4; 145 29.8; 150 31.1; 155 32.1; 160 33.9; 165 34.7; 170 35.4; 175 36.7; 180 37.9; 185 39.5; 190 40.7; 195 42.5; 200 44.7];
+data.tN_J5_15 = [40 0.0; 45 0.0; 50 0.0; 55 0.0; 60 0.0; 65 0.0; 70 0.0; 75 0.0; 80 1.5; 85 2.6; 90 3.3; 95 4.1; 100 4.5; 105 5.2; 110 6.1; 115 6.9; 120 7.6; 125 8.5; 130 9.4; 135 10.6; 140 11.5; 145 12.4; 150 13.4; 155 14.2; 160 15.2; 165 16.4; 170 17.3; 175 18.4; 180 19.2; 185 20.8; 190 22.2; 195 23.3; 200 24.8];
+data.tN_J10_25 = [40 0.0; 45 0.0; 50 0.0; 55 0.0; 60 0.0; 65 0.0; 70 0.0; 75 0.7; 80 1.4; 85 2.3; 90 3.1; 95 4.9; 100 6.1; 105 7.3; 110 9.1; 115 10.5; 120 11.7; 125 13.1; 130 14.5; 135 15.6; 140 16.6; 145 17.7; 150 19.1; 155 19.8; 160 20.7; 165 21.4; 170 22.1; 175 23.1];
+data.tN_J10_15 = [40 0.0; 45 0.0; 50 0.0; 55 0.0; 60 0.0; 65 0.0; 70 0.0; 75 0.0; 80 0.0; 85 0.0; 90 0.0; 95 0.0; 100 0.2; 105 0.6; 110 1.0; 115 1.7; 120 2.4; 125 2.9; 130 3.4; 135 3.6; 140 3.8; 145 4.1; 150 4.7; 155 5.2; 160 6.1; 165 6.6; 170 7.3; 175 8.0; 180 9.4; 185 10.5; 190 11.7; 195 12.9; 200 14.2];
+nmsJ = {'J5_25','J5_15','J10_25','J10_15'}; TTJ = [25 15 25 15]; hpc = [1.1 1.2 1.1 1.2];
+for i = 1:length(nmsJ)
+  nm = ['tN_', nmsJ{i}];
+  data.(nm)(:,2) = hpc(i) * data.(nm)(:,2); % cocoons to embryos
+  units.(nm) = {'d', '#'}; label.(nm) = {'time since birth', 'cumulative embryos per clitellate worm'};
+  temp.(nm) = C2K(TTJ(i)); units.temp.(nm) = 'K'; label.temp.(nm) = 'temperature';
+  bibkey.(nm) = 'JageRein2006';
+  comment.(nm) = sprintf('cattle manure, %d C, %s worms per container; read from Fig. 2 (vector data); cocoons x %.1f', ...
+    TTJ(i), nmsJ{i}(2:strfind(nmsJ{i},'_')-1), hpc(i));
+end
+
 %% set weights for all real data
 weights = setweights(data, []);
 weights.am = 0.1 * weights.am;
@@ -216,7 +274,9 @@ end
 weights.Tab = 2 * weights.Tab;
 weights.Ttp_ps = 2 * weights.Ttp_ps;
 weights.Ttp_hm = 2 * weights.Ttp_hm;
-weights.TN_ps = 2 * weights.TN_ps;
+weights.TN_ps = 0 * weights.TN_ps; % same data as the 189 d points of tN_ps10..25 (kept for comparison)
+weights.tN_J10_25 = 0 * weights.tN_J10_25; % density effect: comparison only
+weights.tN_J10_15 = 0 * weights.tN_J10_15;
 
 %% set pseudodata and respective weights
 [data, units, label, weights] = addpseudodata(data, units, label, weights);
@@ -234,8 +294,11 @@ set2 = {'tW_ps25', 'tW_ps20', 'tW_ps15', 'tW_ps10'}; subtitle2 = {'FayoMich1997:
 set3 = {'tW_hm25', 'tW_hm20', 'tW_hm15', 'tW_hm10'}; subtitle3 = {'FayoMich1997: 25, 20, 15, 10 C, horse manure'};
 set4 = {'Ttp_ps', 'Ttp_hm'}; subtitle4 = {'FayoMich1997: paper sludge, horse manure'};
 set5 = {'TR_ps', 'TR_hm'}; subtitle5 = {'FayoMich1997: paper sludge, horse manure'};
-metaData.grp.sets = {set1, set2, set3, set4, set5};
-metaData.grp.subtitle = {subtitle1, subtitle2, subtitle3, subtitle4, subtitle5};
+set6 = {'tN_ps25', 'tN_ps20', 'tN_ps15', 'tN_ps10'}; subtitle6 = {'FayoMich1997: 25, 20, 15, 10 C, paper sludge'};
+set7 = {'tN_hm25', 'tN_hm20', 'tN_hm15', 'tN_hm10'}; subtitle7 = {'FayoMich1997: 25, 20, 15, 10 C, horse manure'};
+set8 = {'tN_J5_25', 'tN_J5_15', 'tN_J10_25', 'tN_J10_15'}; subtitle8 = {'JageRein2006: 25, 15 C at 5 worms; 25, 15 C at 10 worms (weight 0)'};
+metaData.grp.sets = {set1, set2, set3, set4, set5, set6, set7, set8};
+metaData.grp.subtitle = {subtitle1, subtitle2, subtitle3, subtitle4, subtitle5, subtitle6, subtitle7, subtitle8};
 
 %% Discussion points
 D1 = 'kap_R = 0.95/2, as for all hermaphrodites in the collection; reproduction data are embryos (hatchlings) per worm, not cocoons.';
@@ -244,7 +307,9 @@ D3 = 'Scaled functional responses are estimated per food: cattle manure (f_cm), 
 D4 = 'Weights include gut content; no gut-voided weights are available for this species.';
 D5 = 'Life span is a guess; no data were found.';
 D6 = 'JageRein2006 analysed the ViljRein1992 data with a DEB-based model and found that temperature scales growth and reproduction by the same factor, which supports a single Arrhenius temperature.';
-metaData.discussion = struct('D1', D1, 'D2', D2, 'D3', D3, 'D4', D4, 'D5', D5, 'D6', D6);
+D7 = 'JageRein2006 estimated T_A = 2810 K (5 worms per container) and 3870 K (10 worms) from growth and cumulative cocoons at 15 and 25 C; the within-study two-point values from incubation and maturation times are higher (4000-5400 K), so T_A is left free.';
+D8 = 'At 10 worms per container reproduction started at a larger size (volumetric length 9.9 vs 8.6 mm) and the maximum rate was lower (0.31 vs 0.41 cocoons/d; JageRein2006); these sets are shown with weight 0.';
+metaData.discussion = struct('D1', D1, 'D2', D2, 'D3', D3, 'D4', D4, 'D5', D5, 'D6', D6, 'D7', D7, 'D8', D8);
 
 %% Facts
 F1 = 'Obligately amphimictic hermaphrodite; copulation is needed for cocoon production.';
@@ -359,5 +424,6 @@ bibkey = 'JageRein2006'; type = 'Article'; bib = [ ...
 'title = {Using process-based modelling to analyse earthworm life cycles}, ' ...
 'journal = {Soil Biology and Biochemistry}, ' ...
 'volume = {38}, ' ...
-'pages = {1--6}'];
+'pages = {1--6}, ' ...
+'doi = {10.1016/j.soilbio.2005.04.009}'];
 metaData.biblist.(bibkey) = ['''@', type, '{', bibkey, ', ' bib, '}'';'];
