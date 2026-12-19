@@ -222,8 +222,8 @@ data.tN_ps20 = [42 0; 62 0.7; 83 15.0; 104 31.9; 126 45.4; 145 57.4; 166 71.8; 1
 data.tN_ps15 = [42 0; 62 0.7; 83  6.4; 104 18.0; 126 27.4; 145 38.4; 166 48.1; 189 58.4];
 data.tN_ps10 = [42 0; 62 0;   83  0;   104  0;   126  0.6; 145  2.8; 166  6.3; 189  9.5];
 data.tN_hm25 = [83 3.3; 104 11.0; 126 18.7; 145 29.4; 166 36.8; 189 46.1];
-data.tN_hm20 = [83 0;   104  4.0; 126 10.5; 145 17.7; 166 23.5; 189 31.8];
-data.tN_hm15 = [83 0;   104  4.0; 126 10.5; 145 17.7; 166 23.5; 189 31.8];
+data.tN_hm20 = [83 0;   104  4.4; 126 11.2; 145 18.4; 166 24.7; 189 32.2];
+data.tN_hm15 = [83 0;   104  2.8; 126  9.3; 145 16.5; 166 21.7; 189 30.9];
 data.tN_hm10 = [83 0;   104  0;   126  0;   145  0;   166  2.4; 189  4.6];
 nmsN = {'ps25','ps20','ps15','ps10','hm25','hm20','hm15','hm10'}; TTN = [25 20 15 10 25 20 15 10];
 for i = 1:length(nmsN)
@@ -238,8 +238,8 @@ for i = 1:length(nmsN)
     comment.(nm) = sprintf('horse manure + peat, %d C; digitised from Fig. 4; cocoons x 1.02', TTN(i));
   end
 end
-comment.tN_hm20 = 'horse manure + peat, 20 C; Fig. 4: the 15 and 20 C curves overlap within about 2 cocoons and their symbols could not be told apart, so both are given the mean of the two traced lines';
-comment.tN_hm15 = comment.tN_hm20;
+comment.tN_hm20 = 'horse manure + peat, 20 C; Fig. 4 traced at 900 dpi (upper of the two middle lines); the symbols cannot be told apart, so the upper line is assigned to 20 C because worms matured earlier at 20 than at 15 C (83 vs 104 d)';
+comment.tN_hm15 = 'horse manure + peat, 15 C; Fig. 4 traced at 900 dpi (lower of the two middle lines); assignment as for tN_hm20';
 
 % -- time - cumulative embryos per clitellate worm, cattle manure (JageRein2006, Fig. 2) --
 % Same experiment as ViljRein1992 (5 or 10 worms per container, 50 g manure per worm). Jager et al.

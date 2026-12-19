@@ -86,3 +86,7 @@ are in the literature review (§4.1).
 The entries are written for MATLAB + DEBtool_M. A few DEBtool functions pass extra arguments to
 `quad`, `ode23s`, `ode45` and `fzero` in MATLAB style, which Octave does not accept; the test
 evaluation used small Octave-only wrappers. Estimation on the server should use MATLAB.
+
+## Fix (19 Dec 2026)
+
+- D. veneta `tN_hm15` and `tN_hm20` (Fayolle 1997 Fig. 4, horse manure): both sets had the same averaged values. Re-traced at 900 dpi; the two lines are 1.3–3 cocoons apart. The upper line is assigned to 20 °C because worms matured earlier at 20 °C (83 d vs 104 d). The 25 °C trace reproduces the existing values to within 0.3 cocoons.
