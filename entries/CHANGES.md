@@ -90,3 +90,25 @@ evaluation used small Octave-only wrappers. Estimation on the server should use 
 ## Fix (19 Dec 2026)
 
 - D. veneta `tN_hm15` and `tN_hm20` (Fayolle 1997 Fig. 4, horse manure): both sets had the same averaged values. Re-traced at 900 dpi; the two lines are 1.3–3 cocoons apart. The upper line is assigned to 20 °C because worms matured earlier at 20 °C (83 d vs 104 d). The 25 °C trace reproduces the existing values to within 0.3 cocoons.
+
+## Update 23 Dec 2026 (round 3): screening of further species, two new drafts
+
+Screening of about 30 further species: `docs/data_study/screening_round3.md`. Two had enough verifiable
+data for a draft; data studies in `docs/data_study/`, records in `data/new_species/`, digitised curves in
+`data/new_species/digitised/`. Start values from AmP *A. longa* (its high kap gives the low fecundity of both
+species; *A. caliginosa* start values overpredicted Ri 27-fold for *L. mauritii*). `tools/make_pars_init.py`
+now takes an optional species list (second argument) so existing pars_init files are not regenerated.
+
+| Species | Family | Data | COMPLETE | Start values from | Smoke test (start values) |
+|---|---|---|---|---|---|
+| *Lampito mauritii* | Megascolecidae | ab (29.7 °C), tp, Ww0, Wwi, Ri (30 °C); tW at 15/20/25/30/35 °C digitised from Tripathi & Bhardwaj 2004 Fig. 4A (35 °C weight 0); second ab and Ri with weight 0 | 2.3 | *A. longa* | info 1, MRE 0.37 |
+| *Allolobophora chlorotica* | Lumbricidae | Tab at 5–20 °C (Holmstrup et al. 1991 Table 1); tp and Wwb; tW on milled and unmilled food at 15 °C digitised from Lowe & Butt 2005 Fig. 3; TR at 10–20 °C (Butt 1997, secondary, weight 0.5); f_u for unmilled food | 2.0 | *A. longa* | info 1, MRE 0.50 |
+
+All nine entries were re-run with `tools/smoke_test.m` (all info 1; earlier entries unchanged).
+
+Found on the way, not yet applied: Bhattacharjee & Chaudhuri 2002 Table 2 gives a verified cocoon mass
+(21.0 mg), ab (29.0 d at 30.1 °C) and cocoon rate (118/yr) for *P. corethrurus*, and ab 12.8 d at 31.1 °C for
+*P. excavatus* (details in `screening_round3.md` §2).
+
+Still to do: Butt 1997 and Lowe & Butt 2003 primary texts (*A. chlorotica*); J. Environ. Biol. 28:803 (2007)
+full text (*L. mauritii*); Karmegam & Daniel 2009 (*P. ceylanensis*, likely a further draft).

@@ -1,0 +1,10 @@
+species,amp_label,value,unit,temp_C,food_substrate,n,bibkey,doi_or_url,location_in_source,verification,used_in_entry,notes
+Allolobophora chlorotica,Tab,418/178/59/34,d,5/10/15/20,wet filter paper (cocoons from loam + cow dung at 15 C),63/69/40/222,HolmOste1991,10.1016/S0031-4056(24)00057-X (derived from PII),Table 1 p. 181,verified (Drive PDF image),yes,corrected incubation time I_cor; Danish population
+Allolobophora chlorotica,tW milled food,0.007/0.090/0.261/0.347/0.411 at 0/6/10/14/18 wk,g,15,loam + milled separated cattle solids,monoculture,LoweButt2005 (from Lowe & Butt 2003),10.1016/j.pedobi.2005.04.005,Fig. 3 open circles,digitised (Drive PDF 400 dpi),yes,
+Allolobophora chlorotica,tW unmilled food,0.007/0.040/0.063/0.086/0.144 at 0/6/10/14/18 wk,g,15,loam + unmilled cattle solids,monoculture,LoweButt2005 (from Lowe & Butt 2003),10.1016/j.pedobi.2005.04.005,Fig. 3 closed circles,digitised,yes,
+Allolobophora chlorotica,Wwb,0.007,g,15,,,LoweButt2005,10.1016/j.pedobi.2005.04.005,Fig. 3 t = 0,digitised (+- 0.003),yes,
+Allolobophora chlorotica,tp,first clitellate 10 wk; all mature 14 wk (milled); first at 18 wk (unmilled),wk,15,cattle solids,,LoweButt2005 (from Lowe & Butt 2003),10.1016/j.pedobi.2005.04.005,text p. 410,verified (secondary),yes (84 d),
+Allolobophora chlorotica,TR,9.9/17.8/27.3,cocoons/worm/yr,10/15/20,cattle solids,,Butt1997 via LoweButt2005,10.1016/S0031-4056(24)00253-1,LoweButt2005 text p. 405,secondary,yes (weight 0.5),12-month means; 1 embryo/cocoon assumed
+Allolobophora chlorotica,adult survival 12 mo,73/93/15,%,10/15/20,,,Butt1997 via LoweButt2005,10.1016/S0031-4056(24)00253-1,LoweButt2005 p. 405,secondary,fact,
+Allolobophora chlorotica,reproduction mode,obligate zygogenetic,,,,,JensHolm1997,10.1016/S0929-1393(97)00016-4,Discussion,verified (Drive PDF text),kap_R 0.95/2,
+Allolobophora chlorotica,culture density,10 adults/dm3; soil > 3 cm; food > 10 g/adult/month,,15,,,LoweButt2005,10.1016/j.pedobi.2005.04.005,Table 2,verified,no,

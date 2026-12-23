@@ -22,8 +22,12 @@ temperature correction. Ww0 is the whole cocoon; embryos per cocoon in brackets.
 | *Perionyx excavatus* | Megascolecidae | epigeic | amphimictic, uniparental possible | 25 | 2.9 (1) | no data | ~0.13 | 0.62 | 18.7 | 21 | no data | 1.1 (lifetime mean), 1.5–2.5 (adult) |
 | *Hormogaster elisae* | Hormogastridae | endogeic | amphimictic | 15–18 | 120 (1) | 149 | 3.9 | 6.2 | 135 (15 °C); 90 (18 °C) | 484 | 1110 | 0.0058 |
 | *Pontoscolex corethrurus* | Rhinodrilidae | endogeic | parthenogenetic | ~20 (R: 25 assumed) | 28–39 (1), mapping unverified | 52 | — | 0.72 | 34 | 243 | no data | 0.18 |
+| *Lampito mauritii* (round 3) | Megascolecidae | top-soil endogeic | amphimixis assumed | 30 (ab 29.7) | 20.6 (1.67) | no data | no data | 0.99 | 14.9 (15–68 in other sources) | 89 | no data | 0.074 (30 °C) |
+| *Allolobophora chlorotica* (round 3) | Lumbricidae | endogeic | amphimictic | 15 (5–20) | no data | 7 (digitised) | no data | > 0.41 | 59 (15 °C); 34–418 at 20–5 °C | 84 (15 °C) | no data | 0.049 (15 °C, secondary) |
 
 ## 2. Data sufficiency ranking
+
+Round-3 species are slotted in by COMPLETE (ties share a rank). Screening of further species: `screening_round3.md`.
 
 | Rank | Species | COMPLETE | Univariate data in entry | Main gap |
 |---|---|---|---|---|
@@ -33,6 +37,8 @@ temperature correction. Ww0 is the whole cocoon; embryos per cocoon in brackets.
 | 4 | *A. trapezoides* | 2.3 | tW (4 phase means from text) | Fig. 1 growth curve, temperature |
 | 5 | *E. eugeniae* | 2.0 | none (one derived weight at 50 d) | Figs 1–3 of ViljRein1989; ViljRein1992 temperature data |
 | 6 | *H. elisae* | 2.0 | none (ab at 2 temperatures) | growth curve, rearing temperature |
+| 4 | *L. mauritii* (round 3) | 2.3 | tW at 5 temperatures (digitised, 0–90 d from 1-wk juveniles) | Wwb; conflicting ab; J. Environ. Biol. 2007 full text |
+| 6 | *A. chlorotica* (round 3) | 2.0 | Tab (4 T), TR (3 T, secondary), tW on 2 foods (digitised) | Ww0, Wwi; Butt 1997 primary text |
 | 7 | *P. corethrurus* | 1.5 | none | full text of BuchBrow2011; primary reproduction data |
 
 The quickest gains: digitising ViljRein1989 Figs 1–3 (open scan; needs a human to pass the
@@ -90,7 +96,7 @@ Viljoen & Reinecke 1992 and Reinecke et al. 1992 temperature papers would add T_
 ## 5. Combined reference list
 
 1. Barois I., Lavelle P., Brossard M., Tondoh J., Martinez M.A., Rossi J.P., Senapati B.K., Angeles A., Fragoso C., Jimenez J.J., Decaëns T., Lattaud C., Kanyonyo J., Blanchart E., Chapuis L., Brown G., Moreno A. (1999). Ecology of earthworm species with large environmental tolerance and/or extended distributions. In: Lavelle P., Brussaard L., Hendrix P. (eds) Earthworm Management in Tropical Agroecosystems. CABI, pp. 57–85. [verified, text extraction]
-2. Bhattacharjee G., Chaudhuri P.S. (2002). Cocoon production, morphology, hatching pattern and fecundity in seven tropical earthworm species – a laboratory-based investigation. J. Biosci. 27:283–294. [abstract; author names from repository listings]
+2. Bhattacharjee G., Chaudhuri P.S. (2002). Cocoon production, morphology, hatching pattern and fecundity in seven tropical earthworm species – a laboratory-based investigation. J. Biosci. 27:283–294. [verified full text, round 3; DOI not verified]
 3. Buch A.C., Brown G.G. (2010). Life cycle and development of *Pontoscolex corethrurus* in tropical artificial soil. Abstract, 9th Int. Symp. Earthworm Ecology, Xalapa. [abstract]
 4. Buch A.C., Brown G.G., Niva C.C., Sautter K.D. (2011). Life cycle of *Pontoscolex corethrurus* (Müller, 1857) in tropical artificial soil. Pedobiologia 54S:S19–S25. doi:10.1016/j.pedobi.2011.07.007. [abstract; author list from Embrapa record, initials only, may be incomplete]
 5. Díaz Cosín D.J., Hernández P., Trigo D., Fernández R., Novo M. (2009). Algunos aspectos del ciclo biológico del endemismo ibérico *Hormogaster elisae* … en cultivos de laboratorio. Bol. R. Soc. Esp. Hist. Nat. Sec. Biol. 103:49–56. [verified]
@@ -115,5 +121,12 @@ Viljoen & Reinecke 1992 and Reinecke et al. 1992 temperature papers would add T_
 24. Viljoen S.A., Reinecke A.J. (1992). The temperature requirements of the epigeic earthworm species *Eudrilus eugeniae* – a laboratory study. Soil Biol. Biochem. 24:1345–1350. [abstract]
 25. Viljoen S.A., Reinecke A.J., Hartman L. (1991). Life-cycle of the European compost worm *Dendrobaena veneta*. S. Afr. J. Zool. 26:43–48. doi:10.1080/02541858.1991.11448229. [verified PDF]
 26. Viljoen S.A., Reinecke A.J., Hartman L. (1992). The influence of temperature on the life-cycle of *Dendrobaena veneta*. Soil Biol. Biochem. 24:1341–1344. doi:10.1016/0038-0717(92)90115-E. [verified PDF]
+
+27. Butt K.R. (1997). Reproduction and growth of the earthworm *Allolobophora chlorotica* (Savigny, 1826) in controlled environments. Pedobiologia 41:369–374. doi:10.1016/S0031-4056(24)00253-1. [secondary, via LoweButt2005]
+28. Jensen K.S., Holmstrup M. (1997). Estimation of earthworm cocoon development time and its use in studies of in situ reproduction rates. Appl. Soil Ecol. 7:73–82. doi:10.1016/S0929-1393(97)00016-4. [verified PDF]
+29. Phillipson J., Bolton P.J. (1976). The respiratory metabolism of selected Lumbricidae. Oecologia 22:135–152. [verified PDF, Drive]
+30. Tripathi G., Bhardwaj P. (2004). Comparative studies on biomass production, life cycles and composting efficiency of *Eisenia fetida* and *Lampito mauritii*. Bioresour. Technol. 92:275–283. doi:10.1016/j.biortech.2003.09.005. [verified PDF]
+
+Ref. 2 (BhatChau2002) is now verified in full text (round 3); refs 14 and 16 are used for *A. chlorotica*.
 
 Plus the D. veneta sources already listed in `earthworm_amp_review/review.md` §7.

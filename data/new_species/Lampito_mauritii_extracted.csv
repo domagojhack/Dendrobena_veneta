@@ -1,0 +1,19 @@
+species,amp_label,value,unit,temp_C,food_substrate,n,bibkey,doi_or_url,location_in_source,verification,used_in_entry,notes
+Lampito mauritii,Ww0,20.6 +- 0.8,mg,29.7,pasture soil (lab pots),40,BhatChau2002,J. Biosci. 27:283-294,Table 2,verified (full text in cloud browser),yes,whole cocoon
+Lampito mauritii,cocoon size,5.0 x 2.8,mm,29.7,pasture soil,40,BhatChau2002,J. Biosci. 27:283-294,Table 2,verified,no,oval
+Lampito mauritii,ab,14.93 +- 0.51,d,29.71,moist filter paper,31,BhatChau2002,J. Biosci. 27:283-294,Table 2,verified,yes,mean room temperature during incubation
+Lampito mauritii,hatching success,60,%,29.7,filter paper,31,BhatChau2002,J. Biosci. 27:283-294,Table 2,verified,no,
+Lampito mauritii,hatchlings per cocoon,1.67 +- 0.11,#,29.7,filter paper,31,BhatChau2002,J. Biosci. 27:283-294,Table 2 and p. 286,verified,yes,53% of cocoons gave 2 (rarely 3) hatchlings
+Lampito mauritii,hatchling size,12.7 x 1.4,mm,29.7,filter paper,5,BhatChau2002,J. Biosci. 27:283-294,Table 2,verified,no,length x breadth; no mass
+Lampito mauritii,Ri,43,cocoons/worm/yr,room (19.6-32.4 monthly mean max),pasture soil,5 replicates,BhatChau2002,J. Biosci. 27:283-294,Table 2,verified,yes (weight 0),semi-continuous; no cocoons in winter
+Lampito mauritii,adult size,140-160 x 5-6,mm,field,pasture,,BhatChau2002,J. Biosci. 27:283-294,Table 1,verified,no,top-soil endogeic phytogeophagous
+Lampito mauritii,tW at 15-35 C,see digitised/TripBhar2004_Fig4A_growth.csv,g,15-35,mixed organic bedding,3 pots x 5 worms,TripBhar2004,10.1016/j.biortech.2003.09.005,Fig. 4A,digitised (Drive PDF),yes,start = 1-wk-old juveniles 0.13 g
+Lampito mauritii,max biomass 75 d,0.313/0.583/0.905/0.993/0.751,g,15/20/25/30/35,mixed bedding,3,TripBhar2004,10.1016/j.biortech.2003.09.005,p. 279,verified,check for digitising; Wwi = 0.993,
+Lampito mauritii,tp,89.3 +- 4.7,d,30,mixed bedding,,TripBhar2004,10.1016/j.biortech.2003.09.005,p. 282,verified,yes,hatching to sexual maturity
+Lampito mauritii,egg to adult,157.3 +- 3.3,d,25 (cocoons) / 30,mixed bedding,,TripBhar2004,10.1016/j.biortech.2003.09.005,p. 282,verified,derived ab2 = 68 d (weight 0),
+Lampito mauritii,incubation (printed),1.7 +- 8.2,d,25,moist cotton,,TripBhar2004,10.1016/j.biortech.2003.09.005,p. 282,verified as printed; typo in paper,no,
+Lampito mauritii,Ri,1.7 +- 0.7 cocoons/month x 1.3 +- 0.3 hatchlings,#/month,30,mixed bedding,6 adults,TripBhar2004,10.1016/j.biortech.2003.09.005,p. 282,verified,yes,hatching 80.7%; net reproduction 1.2 juveniles/worm/month
+Lampito mauritii,optimum,30 C / 60% moisture / pH 7.5,,30,mixed bedding,,TripBhar2004,10.1016/j.biortech.2003.09.005,Abstract and p. 280,verified,fact,
+Lampito mauritii,ab,26.7 +- 0.81,d,30,pressmud,,J Environ Biol 2007 28:803-812,BVS record sea-113612,Abstract,abstract (authors not shown),no,
+Lampito mauritii,tp,51-76 (cocoons from 76.4 d),d,30,pressmud,,J Environ Biol 2007 28:803-812,BVS record sea-113612,Abstract,abstract,no,
+Lampito mauritii,hatchlings per cocoon,3.2 +- 0.03,#,30,pressmud,,J Environ Biol 2007 28:803-812,BVS record sea-113612,Abstract,abstract,no,hatching success 98%
