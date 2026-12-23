@@ -9,7 +9,8 @@ root = pwd;
 sps = getenv('SPECIES');
 if isempty(sps)
   sps = {'Dendrobaena_veneta','Eudrilus_eugeniae','Aporrectodea_trapezoides','Octodrilus_complanatus', ...
-         'Perionyx_excavatus','Hormogaster_elisae','Pontoscolex_corethrurus'};
+         'Perionyx_excavatus','Hormogaster_elisae','Pontoscolex_corethrurus', ...
+         'Lampito_mauritii','Allolobophora_chlorotica'};
 else
   sps = strsplit(sps, ',');
 end

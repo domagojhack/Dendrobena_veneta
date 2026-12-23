@@ -19,6 +19,9 @@ SP = {
   'Octodrilus_complanatus':   ('Aporrectodea_longa', 0.082, 6.1, 8.2, '0.95/2', 0, [], 'large anecic lumbricid'),
   'Hormogaster_elisae':       ('Aporrectodea_longa', 0.149, 3.9, 6.2, '0.95/2', 1, [], 'large, slow-growing lumbricid with low fecundity; chosen over A. caliginosa because its high kap gives a fecundity closer to the very low H. elisae rate; AmP has no Hormogastridae; T_A free because ab is known at 15 and 18 C'),
   'Pontoscolex_corethrurus':  ('Aporrectodea_caliginosa', 0.052, 0.6, 0.72, '0.95', 0, [], 'endogeic tropical worm; AmP has no Rhinodrilidae; parthenogenetic'),
+  # round 3 (Dec 2026)
+  'Lampito_mauritii':         ('Aporrectodea_longa', 0.010, 0.8, 0.993, '0.95/2', 1, [], 'top-soil endogeic tropical worm of about 1 g; AmP has no Megascolecidae. A. longa chosen over A. caliginosa because its high kap gives the low fecundity observed (A. caliginosa start values overpredict Ri 27-fold). Wwb unknown, 10 mg assumed for scaling; Wwp about 0.8 g assumed; T_A free because tW is known at 15-30 C'),
+  'Allolobophora_chlorotica': ('Aporrectodea_longa', 0.007, 0.3, 0.45, '0.95/2', 1, [('f_u', 0.5, 1, 'scaled functional response, unmilled cattle solids (LoweButt2005 Fig. 3)')], 'small endogeic lumbricid (Allolobophora is close to Aporrectodea); A. longa chosen over A. caliginosa because its high kap gives the low cocoon rates observed (MRE 0.50 vs 1.72 at start values); Wwp and Wwi for scaling taken from the 15 C growth curve (0.3 and 0.45 g); T_A free because Tab is known at 5-20 C'),
 }
 TMPL = """function [par, metaPar, txtPar] = pars_init_{sp}(metaData)
 
@@ -60,7 +63,9 @@ txtPar.units = units; txtPar.label = label; par.free = free;
 """
 import os, sys
 root = sys.argv[1] if len(sys.argv) > 1 else '.'
+only = sys.argv[2].split(',') if len(sys.argv) > 2 else list(SP)
 for sp, (rel, Wb, Wp, Wi, kR, TAf, extra, why) in SP.items():
+    if sp not in only: continue
     r = REL[rel]
     vals = dict(r)
     vals['z'] = r['z'] * (Wi / r['Wi']) ** (1/3)
